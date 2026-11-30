@@ -206,5 +206,4 @@ cols = ["uid", "msg_id", "source", "source_row", "original_category", "sender_or
 df[cols].to_csv(f"{a.data}/master_dataset.csv", index=False)
 df[[c for c in cols if c != "text"]].to_csv(f"{a.data}/master_dataset_shareable.csv", index=False)
 dedup.to_csv("results/dedup_log.csv", index=False)
-df.to_pickle(os.path.join(tempfile.gettempdir(), "master_df.pkl"))
 print("acquired", N_ACQ, "retained", int(R.sum()), "excluded", int((~R).sum()), "| dedup log rows", len(dedup), "| pairs>=0.85", len(pq))
