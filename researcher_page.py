@@ -26,7 +26,7 @@ def read(name, sub=""):
 art = load()
 D, meta = art["pipeline_D"], art.get("meta", {})
 PARAMS = art.get("indicator_params", {"min_len": 4, "k_weak": 2, "scam_keyword_rule": False})
-st.title("📊 Researcher view")
+st.title("Researcher view")
 st.caption("Benchmark and technical detail for the study. Ordinary users see the plain-language page instead.")
 tabs = st.tabs(["Model card", "Analyze (technical)", "Benchmark", "By source & language", "Obfuscation detector", "Data", "Downloads"])
 t1, t2, t3, t4, t5, t6, t7 = tabs

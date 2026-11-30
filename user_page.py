@@ -23,7 +23,7 @@ PARAMS = art.get("indicator_params", {"min_len": 4, "k_weak": 2, "scam_keyword_r
 
 _, mid, _ = st.columns([1, 3, 1])
 with mid:
-    st.title("🔍 Is this message a scam?")
+    st.title("Is this message a scam?")
     st.write("Paste a text message you received. The checker gives a second opinion and **explains why**.")
     st.info("**Research prototype.** It learned from a limited set of example messages and can be wrong, especially with "
             "genuine Filipino or Taglish messages. Use it as a second opinion, never the only one. Do not paste passwords, "
