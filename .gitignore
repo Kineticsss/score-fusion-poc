@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local source data, derived datasets, model artifacts, and run outputs
+/data/
+/master_dataset.csv
+/artifacts/
+/results/
+/annotations/
+
+# Logs and OS-generated files
+*.log
+.DS_Store
+Thumbs.db
