@@ -1,4 +1,4 @@
-# Annotation Guide (draft v0.1) for the scam-message labeling
+# Annotation Guide (draft v0.2) for the scam-message labeling
 
 Purpose: assign each message one **class label** (and, in the language task, one **language label**) following manuscript Sections 3.5.2-3.5.3.
 Rules: label from the message text alone; source labels and sender names are hidden on purpose; work independently; do not discuss
@@ -12,7 +12,7 @@ labels with the other annotator until both have finished a task; the adjudicator
 | **nondeceptive_promotion** | Ordinary advertising from an identifiable business, with no false claim or trick | product/data-plan offers, event invitations, seasonal greetings with an offer |
 | **insufficient_evidence** | Cannot be judged: too short, cut off, garbled, or lacks context | one-word replies, fragments, texts ending mid-sentence |
 
-Excluded from the experiment: nondeceptive_promotion and insufficient_evidence (3.5.2). Only scam and legitimate are used.
+For the binary scam detector, **nondeceptive_promotion is a non-scam training example**, but its original annotation label is preserved and its false-positive rate is reported separately from other legitimate messages. It is not relabeled as `legitimate` in the annotation data. **insufficient_evidence remains excluded** from model fitting and evaluation. Final scam-detection analyses still require human-reviewed labels and the agreed adjudication procedure.
 
 ## Decision order
 1. Can you judge it at all? If not: **insufficient_evidence**.
@@ -21,13 +21,12 @@ Excluded from the experiment: nondeceptive_promotion and insufficient_evidence (
 4. Otherwise: **legitimate**.
 If still unsure after this order, choose your best label and tick **Borderline**.
 
-## Decisions the group must settle BEFORE the pilot (record them here)
-These affect thousands of messages. Agree on them with your adviser, write the decision below, then freeze the guide.
-1. **Online casino / betting messages promising "free bonus", "claim P___", "win up to ___"** (about half of the Kaggle file). Suggested default:
-   *scam* when the offer is bait (free money or bonus the recipient must click, register, or deposit to get, from an unsolicited sender); *nondeceptive_promotion* only when an identifiable licensed business advertises without false claims. **Decision: ______**
-2. **Telco/bank promotions** (data bundles, loyalty offers, interest promos). Suggested default: *nondeceptive_promotion*. **Decision: ______**
-3. **Loan offers "you have been pre-selected for PHP ___"** from an unknown sender. Suggested default: *scam*. **Decision: ______**
-4. **Scam warnings** (e.g., a bank telling customers not to share their OTP). Suggested default: *legitimate*. **Decision: ______**
+## Confirmed class-policy decisions
+These decisions were confirmed for the current annotation workflow. Apply them consistently and retain them in the study protocol.
+1. **Online casino / betting messages promising "free bonus", "claim P___", or "win up to ___":** label as *scam* when unsolicited bait requires clicking, registering, or depositing to obtain the offer; use *nondeceptive_promotion* only for an identifiable licensed business advertising without false claims.
+2. **Telco/bank promotions** (data bundles, loyalty offers, interest promos): label ordinary, non-deceptive offers as *nondeceptive_promotion*.
+3. **Loan offers such as "you have been pre-selected for PHP ___" from an unknown sender:** label as *scam*.
+4. **Scam warnings** (e.g., a bank telling customers not to share their OTP): label as *legitimate*.
 5. **Masked tokens** [PHONE], [CODE], [EMAIL] are privacy masks, not evidence of anything.
 
 ## Language labels (language task only)
