@@ -5,8 +5,8 @@ scipy
 scikit-learn
 joblib
 streamlit
-openpyxl
 # planned for the full study (POC uses custom obfuscation functions):
 # textattack
 # statsmodels
 tabulate
+psutil

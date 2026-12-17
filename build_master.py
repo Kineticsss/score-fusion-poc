@@ -1,8 +1,8 @@
 """Build the audited master dataset (manuscript 3.5.1-3.5.4).  python build_master.py [--data data]
 Outputs: data/master_dataset.csv (raw text, local only), data/master_dataset_shareable.csv (masked), results/dedup_log.csv,
 results/annotation_*.csv, results/near_duplicate_review_queue.csv, results/master_dataset_report.md
-Classes here are PROVISIONAL (source labels + rules). Nothing is human-verified until the annotation sheets are completed."""
-import argparse, html, os, re, random, tempfile
+Source/rule labels remain provisional; completed human annotations in data/annotation_final.csv are applied when present."""
+import argparse, html, os, re, random
 import joblib, numpy as np, pandas as pd
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.model_selection import StratifiedGroupKFold
@@ -192,11 +192,17 @@ if os.path.exists(fp):
     fin = pd.read_csv(fp, keep_default_na=False)
     for fld, col in [("class", "final_class"), ("language", "final_language")]:
         mp = dict(zip(fin[fin.field == fld].uid, fin[fin.field == fld].final_label))
-        df[col] = df.uid.map(mp).fillna("")
+        df[col] = df.uid.map(mp).astype("string").fillna("")
     hv = df.final_class != ""
-    df.loc[hv, "annotation_status"] = "human-verified (2 annotators" + " + adjudication where needed)"
-    df.loc[hv & (df.final_class.isin(["scam", "legitimate"])), "provisional_class"] = df.loc[hv, "final_class"].map({"scam": "scam_candidate", "legitimate": "legit_candidate"})
-    df.loc[hv & ~df.final_class.isin(["scam", "legitimate"]), "provisional_class"] = "excluded_by_annotation"
+    df.loc[hv, "annotation_status"] = "human-verified (A1/A2 agreement)"
+    class_map = {
+        "scam": "scam_candidate",
+        "legitimate": "legit_candidate",
+        "nondeceptive_promotion": "promotion_candidate",
+    }
+    mapped_class = df.final_class.map(class_map)
+    df.loc[hv & mapped_class.notna(), "provisional_class"] = mapped_class[hv & mapped_class.notna()]
+    df.loc[hv & mapped_class.isna(), "provisional_class"] = "excluded_by_annotation"
 
 # ------------------------------------------------------------------ 8. write master + log
 cols = ["uid", "msg_id", "source", "source_row", "original_category", "sender_or_carrier", "date", "text", "text_shareable",
